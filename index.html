@@ -654,53 +654,149 @@
     .control-top span{font-size:12px;color:var(--muted);font-weight:850}
 
     .cashflow-chart{
-      height:236px;
-      display:flex;
-      align-items:end;
-      gap:10px;
-      padding:18px 6px 4px;
+      min-height:286px;
       border-radius:22px;
       background:#ffffff;
       border:1px solid var(--line);
       box-shadow:var(--inset);
+      padding:14px;
+      overflow:hidden;
     }
-    .chart-col{
-      flex:1;
+    .line-chart-panel{
       display:grid;
-      gap:8px;
-      align-items:end;
-      height:100%;
-      min-width:44px;
+      align-items:stretch;
     }
-    .bar{
+    .chart-card-inner{
+      width:100%;
+      min-height:254px;
+      display:grid;
+      grid-template-rows:1fr auto;
+      gap:10px;
+    }
+    .svg-chart{
+      width:100%;
+      height:230px;
+      overflow:visible;
+    }
+    .chart-axis{
+      stroke:#e5e7eb;
+      stroke-width:1;
+    }
+    .chart-grid{
+      stroke:#edf0f3;
+      stroke-width:1;
+    }
+    .chart-text{
+      fill:#667085;
+      font-size:11px;
+      font-weight:700;
+    }
+    .chart-title-text{
+      fill:#344054;
+      font-size:12px;
+      font-weight:850;
+    }
+    .chart-line{
+      fill:none;
+      stroke-width:3.5;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      filter:drop-shadow(0 8px 10px rgba(16,24,40,.12));
+    }
+    .chart-point{
+      stroke:#fff;
+      stroke-width:2.5;
+    }
+    .chart-zero{
+      stroke:#98a2b3;
+      stroke-width:1.4;
+      stroke-dasharray:5 6;
+    }
+    .chart-legend{
       display:flex;
-      align-items:end;
-      gap:4px;
-      height:100%;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      color:#475467;
+      font-size:12px;
+      font-weight:850;
+      padding:0 2px;
     }
-    .bar-part{
-      flex:1;
-      min-height:4px;
-      border-radius:999px 999px 4px 4px;
+    .chart-legend span{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
     }
-    .bar-income{background:linear-gradient(180deg,#12b981,#0f8f62)}
-    .bar-expense{background:linear-gradient(180deg,#fb7185,#dc3f4d)}
-    .chart-label{
-      text-align:center;
+    .legend-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      display:inline-block;
+      background:#94a3b8;
+    }
+    .chart-note{
       color:var(--muted);
+      font-size:11.5px;
+      line-height:1.35;
+      font-weight:700;
+      margin-left:auto;
+    }
+    .execution-chart-panel{
+      display:grid;
+      align-items:stretch;
+    }
+    .chart-summary{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .summary-pill{
+      padding:10px 12px;
+      border-radius:16px;
+      background:#f8fafc;
+      border:1px solid var(--line);
+      box-shadow:var(--inset);
+    }
+    .summary-pill span{
+      display:block;
+      color:var(--muted);
+      font-size:10.5px;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    .summary-pill strong{
+      display:block;
+      margin-top:5px;
+      color:#111827;
+      font-size:17px;
+      letter-spacing:-.04em;
+    }
+    .chart-bar{
+      rx:5;
+      opacity:.86;
+    }
+    .chart-area{
+      opacity:.10;
+    }
+    .chart-end-label{
+      fill:#344054;
       font-size:11px;
       font-weight:850;
-      text-transform:capitalize;
     }
     .chart-empty{
       width:100%;
-      height:100%;
+      min-height:230px;
       display:grid;
       place-items:center;
       text-align:center;
       color:var(--muted);
       font-size:13px;
       line-height:1.45;
+      background:#fff;
+      border-radius:18px;
+      border:1px dashed #d0d5dd;
     }
 
     .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -971,7 +1067,7 @@
         </div>
         <div class="top-actions">
           <button class="btn btn-green" id="btnNew"><svg class="icon"><use href="#i-plus"/></svg>Nuevo</button>
-          <button class="btn" id="btnExport"><svg class="icon"><use href="#i-download"/></svg>CSV</button>
+          <button class="btn" id="btnExport"><svg class="icon"><use href="#i-download"/></svg>Excel</button>
           <button class="btn btn-red" id="btnClear"><svg class="icon"><use href="#i-trash"/></svg>Limpiar</button>
         </div>
       </header>
@@ -989,7 +1085,7 @@
             <div class="balance-strip">
               <div class="balance-mini"><span>Ingresos</span><strong id="heroIncome">S/ 0.00</strong></div>
               <div class="balance-mini"><span>Gastos</span><strong id="heroExpense">S/ 0.00</strong></div>
-              <div class="balance-mini"><span>Ahorro</span><strong id="heroSaving">S/ 0.00</strong></div>
+              <div class="balance-mini"><span>Ahorro neto</span><strong id="heroSaving">S/ 0.00</strong></div>
             </div>
           </article>
 
@@ -1010,7 +1106,7 @@
               <div class="metric-icon"><svg class="icon icon-lg"><use href="#i-bank"/></svg></div>
               <span>Tasa de ahorro</span>
               <strong id="kRate">0%</strong>
-              <p>Ahorro dividido entre ingresos.</p>
+              <p>Ahorro neto dividido entre ingresos.</p>
             </article>
             <article class="metric-card">
               <div class="metric-icon"><svg class="icon icon-lg"><use href="#i-report"/></svg></div>
@@ -1051,15 +1147,28 @@
           </div>
         </div>
 
-        <div class="section">
-          <div class="section-head">
-            <div>
-              <span class="subtle-label">Flujo</span>
-              <h2>Ingresos vs gastos</h2>
-              <p>Comparación de los últimos 6 meses registrados.</p>
+        <div class="grid-2">
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <span class="subtle-label">Ahorro diario</span>
+                <h2>Evolución diaria del ahorro</h2>
+                <p>Empieza en 100% del ingreso mensual y baja según el gasto acumulado del mes.</p>
+              </div>
             </div>
+            <div class="cashflow-chart line-chart-panel" id="dailySavingsChart"></div>
           </div>
-          <div class="cashflow-chart" id="cashflowChart"></div>
+
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <span class="subtle-label">Flujo</span>
+                <h2>Ejecución diaria del mes</h2>
+                <p>Gasto diario en barras, ingreso acumulado y gasto acumulado en líneas.</p>
+              </div>
+            </div>
+            <div class="cashflow-chart execution-chart-panel" id="cashflowChart"></div>
+          </div>
         </div>
 
         <div class="section">
@@ -1221,7 +1330,7 @@
               <p>Totales del mes actual por categoría.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" id="btnExport2"><svg class="icon"><use href="#i-download"/></svg>Movimientos CSV</button>
+              <button class="btn" id="btnExport2"><svg class="icon"><use href="#i-download"/></svg>Movimientos Excel</button>
               <button class="btn" id="btnBackup">Backup JSON</button>
               <label class="btn" style="cursor:pointer">Importar JSON<input id="backupInput" type="file" accept=".json,application/json" style="display:none"></label>
             </div>
@@ -1251,8 +1360,8 @@
     Si no configuras estos campos, la web funciona con localStorage.
     ============================================================
     */
-    const SUPABASE_URL = "PEGA_AQUI_TU_SUPABASE_URL";
-    const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_SUPABASE_ANON_KEY";
+    const SUPABASE_URL = "https://wbumhbwnsjzejdnankya.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_6CMu6r2GXEGhd2oXljWN7Q_R2kDPICB";
     const PROFILE_ID = "adrian";
 
     const STORAGE_KEY = "finanzas_personales_premium_final";
@@ -1493,7 +1602,16 @@
       const income=sum(list,m=>m.type==="ingreso"?Number(m.amount):0);
       const expense=sum(list,m=>m.type==="gasto"?Number(m.amount):0);
       const saving=sum(list,m=>m.type==="ahorro"?Number(m.amount):0);
-      return {income,expense,saving,balance:income-expense-saving,count:list.length,rate:income?(saving/income)*100:0};
+      const netSaving=income-expense;
+      return {
+        income,
+        expense,
+        saving,
+        netSaving,
+        balance:income-expense-saving,
+        count:list.length,
+        rate:income?(netSaving/income)*100:0
+      };
     }
     function expenseMap(list=currentMovements()){
       const map={}; expenseCategories.forEach(c=>map[c]=0);
@@ -1561,13 +1679,14 @@
       document.getElementById("balanceHero").textContent=money(s.balance);
       document.getElementById("heroIncome").textContent=money(s.income);
       document.getElementById("heroExpense").textContent=money(s.expense);
-      document.getElementById("heroSaving").textContent=money(s.saving);
+      document.getElementById("heroSaving").textContent=money(s.netSaving);
       document.getElementById("kBalance").textContent=money(s.balance);
       document.getElementById("kExpense").textContent=money(s.expense);
       document.getElementById("kRate").textContent=Math.round(s.rate)+"%";
       document.getElementById("kCount").textContent=s.count;
       renderDonut();
       renderControlGrid();
+      renderDailySavings();
       renderCashflow();
       renderRecent();
     }
@@ -1581,7 +1700,7 @@
       const items = [
         {title:"Presupuesto usado", value:bTotal ? `${budgetUse.toFixed(0)}%` : "0%", detail:`${money(s.expense)} / ${money(bTotal)}`, color: budgetUse>100 ? "#dc3f4d" : "#2563eb", width: Math.min(100,budgetUse)},
         {title:"Gasto sobre ingreso", value:s.income ? `${expenseRate.toFixed(0)}%` : "0%", detail:s.income ? `${money(s.expense)} / ${money(s.income)}` : "Registra ingresos", color: expenseRate>80 ? "#dc3f4d" : "#0f8f62", width: Math.min(100,expenseRate)},
-        {title:"Ahorro del mes", value:`${Math.round(s.rate)}%`, detail:`${money(s.saving)} ahorrado`, color: s.rate>=20 ? "#0f8f62" : "#c77a0a", width: Math.min(100,s.rate)}
+        {title:"Ahorro neto del mes", value:`${Math.round(s.rate)}%`, detail:`${money(s.netSaving)} luego de gastos`, color: s.rate>=20 ? "#0f8f62" : (s.rate<0 ? "#dc3f4d" : "#c77a0a"), width: Math.max(0, Math.min(100,s.rate))}
       ];
 
       document.getElementById("controlGrid").innerHTML = items.map(item => `
@@ -1620,36 +1739,262 @@
       }).join("");
     }
 
-    function renderCashflow(){
-      const chart=document.getElementById("cashflowChart");
-      if(!state.movements.length){
-        chart.innerHTML='<div class="chart-empty">Sin movimientos. Registra datos para ver el flujo mensual.</div>';
+    function escapeHtml(value){
+      return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;");
+    }
+
+    function formatCompact(value, suffix=""){
+      const abs=Math.abs(Number(value||0));
+      if(abs>=1000000) return (value/1000000).toFixed(1)+"M"+suffix;
+      if(abs>=1000) return (value/1000).toFixed(1)+"K"+suffix;
+      return Number(value||0).toFixed(suffix==="%" ? 0 : 0)+suffix;
+    }
+
+    function renderSvgLineChart(containerId, rows, series, options={}){
+      const container=document.getElementById(containerId);
+      if(!rows.length){
+        container.innerHTML=`<div class="chart-empty">${options.empty || "Sin datos para mostrar."}</div>`;
         return;
       }
 
-      const months=[...new Set(state.movements.map(m=>monthKey(m.date)))].sort().slice(-6);
-      const data=months.map(mon=>{
-        const list=state.movements.filter(m=>monthKey(m.date)===mon);
-        return {
-          month:mon,
-          income:sum(list,m=>m.type==="ingreso"?Number(m.amount):0),
-          expense:sum(list,m=>m.type==="gasto"?Number(m.amount):0)
-        };
-      });
+      const width=760;
+      const height=230;
+      const pad={top:20,right:24,bottom:34,left:54};
+      const innerW=width-pad.left-pad.right;
+      const innerH=height-pad.top-pad.bottom;
+      const allValues=rows.flatMap(row=>series.map(s=>Number(row[s.key]||0)));
+      let minY=options.minY ?? Math.min(0,...allValues);
+      let maxY=options.maxY ?? Math.max(1,...allValues);
+      if(minY===maxY){ minY=minY-1; maxY=maxY+1; }
+      const yRange=maxY-minY;
+      const niceMin=Math.floor(minY/10)*10;
+      const niceMax=Math.ceil(maxY/10)*10 || 10;
+      minY=options.forceMinY !== undefined ? options.forceMinY : niceMin;
+      maxY=options.forceMaxY !== undefined ? options.forceMaxY : niceMax;
+      const finalRange=maxY-minY || 1;
 
-      const max=Math.max(1,...data.flatMap(d=>[d.income,d.expense]));
-      chart.innerHTML=data.map(d=>{
-        const hi=Math.max(4,(d.income/max)*100);
-        const he=Math.max(4,(d.expense/max)*100);
-        const label=monthLabel(d.month).slice(0,3);
-        return `<div class="chart-col">
-          <div class="bar">
-            <div class="bar-part bar-income" title="Ingresos ${money(d.income)}" style="height:${hi}%"></div>
-            <div class="bar-part bar-expense" title="Gastos ${money(d.expense)}" style="height:${he}%"></div>
-          </div>
-          <div class="chart-label">${label}</div>
-        </div>`;
+      const x=(i)=>pad.left + (rows.length===1 ? innerW/2 : (i/(rows.length-1))*innerW);
+      const y=(v)=>pad.top + (maxY-Number(v||0))/finalRange*innerH;
+
+      const ticks=options.ticks || 4;
+      const yTicks=Array.from({length:ticks+1},(_,i)=>minY+(finalRange/ticks)*i);
+
+      const grid=yTicks.map(t=>`
+        <line class="chart-grid" x1="${pad.left}" x2="${width-pad.right}" y1="${y(t)}" y2="${y(t)}"></line>
+        <text class="chart-text" x="${pad.left-10}" y="${y(t)+4}" text-anchor="end">${formatCompact(t, options.suffix || "")}</text>
+      `).join("");
+
+      const xLabels=rows.map((row,i)=>{
+        const show = rows.length<=12 || i===0 || i===rows.length-1 || i%Math.ceil(rows.length/8)===0;
+        return show ? `<text class="chart-text" x="${x(i)}" y="${height-9}" text-anchor="middle">${escapeHtml(row.label)}</text>` : "";
       }).join("");
+
+      const zeroLine = minY < 0 && maxY > 0
+        ? `<line class="chart-zero" x1="${pad.left}" x2="${width-pad.right}" y1="${y(0)}" y2="${y(0)}"></line>`
+        : "";
+
+      const lineEls=series.map(s=>{
+        const points=rows.map((row,i)=>`${x(i)},${y(row[s.key])}`);
+        const d=points.map((p,i)=>`${i===0?"M":"L"}${p}`).join(" ");
+        const circles=rows.map((row,i)=>`<circle class="chart-point" cx="${x(i)}" cy="${y(row[s.key])}" r="4.2" fill="${s.color}">
+          <title>${escapeHtml(row.tooltip || row.label)} · ${escapeHtml(s.label)}: ${options.money ? money(row[s.key]) : formatCompact(row[s.key], options.suffix || "")}</title>
+        </circle>`).join("");
+        return `<path class="chart-line" d="${d}" stroke="${s.color}"></path>${circles}`;
+      }).join("");
+
+      const legend=series.map(s=>`<span><i class="legend-dot" style="background:${s.color}"></i>${escapeHtml(s.label)}</span>`).join("");
+
+      container.innerHTML=`
+        <div class="chart-card-inner">
+          <svg class="svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${escapeHtml(options.title || "Gráfico")}">
+            ${grid}
+            ${zeroLine}
+            <line class="chart-axis" x1="${pad.left}" x2="${width-pad.right}" y1="${height-pad.bottom}" y2="${height-pad.bottom}"></line>
+            ${xLabels}
+            ${lineEls}
+          </svg>
+          <div class="chart-legend">
+            ${legend}
+            ${options.note ? `<span class="chart-note">${escapeHtml(options.note)}</span>` : ""}
+          </div>
+        </div>`;
+    }
+
+    function renderDailySavings(){
+      const chart=document.getElementById("dailySavingsChart");
+      const month=currentMonth();
+      const list=state.movements.filter(m=>monthKey(m.date)===month);
+      const income=sum(list,m=>m.type==="ingreso"?Number(m.amount):0);
+
+      if(income<=0){
+        chart.innerHTML='<div class="chart-empty">Registra al menos un ingreso del mes para calcular el porcentaje diario de ahorro.</div>';
+        return;
+      }
+
+      const now=new Date();
+      const [year,monthNum]=month.split("-").map(Number);
+      const isCurrent=month===currentMonth();
+      const limit=isCurrent ? now.getDate() : new Date(year, monthNum, 0).getDate();
+
+      const rows=[];
+      for(let day=1; day<=limit; day++){
+        const dayStr=String(day).padStart(2,"0");
+        const datePrefix=`${month}-${dayStr}`;
+        const spent=sum(list,m=>m.type==="gasto" && m.date<=datePrefix ? Number(m.amount):0);
+        const percent=((income-spent)/income)*100;
+        rows.push({
+          label:String(day),
+          ahorroPct:Number(percent.toFixed(1)),
+          tooltip:`Día ${day}`
+        });
+      }
+
+      const values=rows.map(r=>r.ahorroPct);
+      const min=Math.min(...values,0);
+      const max=Math.max(...values,100);
+      const minY=Math.floor(min/25)*25;
+      const maxY=Math.ceil(max/25)*25;
+
+      renderSvgLineChart("dailySavingsChart", rows, [
+        {key:"ahorroPct",label:"Ahorro disponible",color:"#0f8f62"}
+      ], {
+        title:"Evolución diaria del ahorro",
+        suffix:"%",
+        note:"100% = ingreso intacto · 0% = gasto igual al ingreso · negativo = gasto mayor al ingreso",
+        forceMinY:minY,
+        forceMaxY:maxY,
+        ticks:4
+      });
+    }
+
+    function renderCashflow(){
+      const chart=document.getElementById("cashflowChart");
+      const month=currentMonth();
+      const list=state.movements
+        .filter(m=>monthKey(m.date)===month)
+        .sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+      if(!list.length){
+        chart.innerHTML='<div class="chart-empty">Sin movimientos del mes. Registra ingresos y gastos para ver la ejecución diaria.</div>';
+        return;
+      }
+
+      const [year,monthNum]=month.split("-").map(Number);
+      const now=new Date();
+      const limit=month===currentMonth() ? now.getDate() : new Date(year, monthNum, 0).getDate();
+
+      const rows=[];
+      let maxValue=0;
+      for(let day=1; day<=limit; day++){
+        const dayStr=String(day).padStart(2,"0");
+        const datePrefix=`${month}-${dayStr}`;
+
+        const incomeDay=sum(list,m=>m.type==="ingreso" && m.date===datePrefix ? Number(m.amount):0);
+        const expenseDay=sum(list,m=>m.type==="gasto" && m.date===datePrefix ? Number(m.amount):0);
+        const incomeAccum=sum(list,m=>m.type==="ingreso" && m.date<=datePrefix ? Number(m.amount):0);
+        const expenseAccum=sum(list,m=>m.type==="gasto" && m.date<=datePrefix ? Number(m.amount):0);
+
+        maxValue=Math.max(maxValue,incomeAccum,expenseAccum,expenseDay);
+        rows.push({
+          day,
+          label:String(day),
+          tooltip:`Día ${day}`,
+          incomeDay,
+          expenseDay,
+          incomeAccum,
+          expenseAccum
+        });
+      }
+
+      if(maxValue<=0){
+        chart.innerHTML='<div class="chart-empty">Registra al menos un ingreso o gasto para construir el gráfico.</div>';
+        return;
+      }
+
+      const totalIncome=rows[rows.length-1].incomeAccum;
+      const totalExpense=rows[rows.length-1].expenseAccum;
+      const maxY=Math.ceil(maxValue/100)*100 || 100;
+
+      const width=820;
+      const height=272;
+      const pad={top:20,right:28,bottom:34,left:58};
+      const innerW=width-pad.left-pad.right;
+      const innerH=height-pad.top-pad.bottom;
+      const x=(i)=>pad.left+(rows.length===1?innerW/2:(i/(rows.length-1))*innerW);
+      const y=(v)=>pad.top+(maxY-Number(v||0))/maxY*innerH;
+      const barW=Math.max(5, Math.min(18, innerW/Math.max(1,rows.length)*0.52));
+
+      const ticks=4;
+      const yTicks=Array.from({length:ticks+1},(_,i)=>maxY/ticks*i);
+      const grid=yTicks.map(t=>`
+        <line class="chart-grid" x1="${pad.left}" x2="${width-pad.right}" y1="${y(t)}" y2="${y(t)}"></line>
+        <text class="chart-text" x="${pad.left-10}" y="${y(t)+4}" text-anchor="end">${formatCompact(t)}</text>
+      `).join("");
+
+      const xLabels=rows.map((row,i)=>{
+        const show=rows.length<=12 || i===0 || i===rows.length-1 || i%Math.ceil(rows.length/8)===0;
+        return show ? `<text class="chart-text" x="${x(i)}" y="${height-9}" text-anchor="middle">${row.label}</text>` : "";
+      }).join("");
+
+      const bars=rows.map((row,i)=>{
+        const h=Math.max(0,(row.expenseDay/maxY)*innerH);
+        const bx=x(i)-barW/2;
+        const by=height-pad.bottom-h;
+        const opacity=row.expenseDay>0 ? ".88" : ".18";
+        return `<rect class="chart-bar" x="${bx}" y="${by}" width="${barW}" height="${Math.max(1,h)}" fill="#f43f5e" opacity="${opacity}">
+          <title>Día ${row.day} · gasto diario: ${money(row.expenseDay)}</title>
+        </rect>`;
+      }).join("");
+
+      const incomePoints=rows.map((row,i)=>`${x(i)},${y(row.incomeAccum)}`);
+      const expensePoints=rows.map((row,i)=>`${x(i)},${y(row.expenseAccum)}`);
+      const incomeD=incomePoints.map((p,i)=>`${i===0?"M":"L"}${p}`).join(" ");
+      const expenseD=expensePoints.map((p,i)=>`${i===0?"M":"L"}${p}`).join(" ");
+
+      const incomeCircles=rows.filter(r=>r.incomeDay>0).map(row=>{
+        const i=rows.indexOf(row);
+        return `<circle class="chart-point" cx="${x(i)}" cy="${y(row.incomeAccum)}" r="5" fill="#0f8f62">
+          <title>Día ${row.day} · ingreso acumulado: ${money(row.incomeAccum)}</title>
+        </circle>`;
+      }).join("");
+
+      const expenseCircles=rows.filter(r=>r.expenseDay>0).map(row=>{
+        const i=rows.indexOf(row);
+        return `<circle class="chart-point" cx="${x(i)}" cy="${y(row.expenseAccum)}" r="3.6" fill="#dc3f4d">
+          <title>Día ${row.day} · gasto acumulado: ${money(row.expenseAccum)}</title>
+        </circle>`;
+      }).join("");
+
+      chart.innerHTML=`
+        <div class="chart-summary">
+          <div class="summary-pill"><span>Ingreso acumulado</span><strong>${money(totalIncome)}</strong></div>
+          <div class="summary-pill"><span>Gasto acumulado</span><strong>${money(totalExpense)}</strong></div>
+          <div class="summary-pill"><span>Diferencia</span><strong>${money(totalIncome-totalExpense)}</strong></div>
+        </div>
+        <div class="chart-card-inner">
+          <svg class="svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="Ejecución diaria del mes">
+            ${grid}
+            <line class="chart-axis" x1="${pad.left}" x2="${width-pad.right}" y1="${height-pad.bottom}" y2="${height-pad.bottom}"></line>
+            ${bars}
+            <path class="chart-line" d="${incomeD}" stroke="#0f8f62"></path>
+            <path class="chart-line" d="${expenseD}" stroke="#dc3f4d"></path>
+            ${incomeCircles}
+            ${expenseCircles}
+            ${xLabels}
+            <text class="chart-end-label" x="${width-pad.right-4}" y="${y(rows[rows.length-1].incomeAccum)-8}" text-anchor="end">Ingreso acum.</text>
+            <text class="chart-end-label" x="${width-pad.right-4}" y="${y(rows[rows.length-1].expenseAccum)+16}" text-anchor="end">Gasto acum.</text>
+          </svg>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:#f43f5e"></i>Gasto diario</span>
+            <span><i class="legend-dot" style="background:#0f8f62"></i>Ingreso acumulado</span>
+            <span><i class="legend-dot" style="background:#dc3f4d"></i>Gasto acumulado</span>
+            <span class="chart-note">Diseñado para pocos ingresos y varios gastos diarios</span>
+          </div>
+        </div>`;
     }
 
     function renderRecent(){
@@ -1871,10 +2216,90 @@
       setTimeout(()=>URL.revokeObjectURL(link.href),1500);
     }
 
+    function exportExcel(){
+      const ordered = state.movements
+        .slice()
+        .sort((a,b)=>new Date(b.date)-new Date(a.date)||String(b.id).localeCompare(String(a.id)));
+
+      const totalIngreso = sum(ordered,m=>m.type==="ingreso"?Number(m.amount):0);
+      const totalGasto = sum(ordered,m=>m.type==="gasto"?Number(m.amount):0);
+      const totalAhorro = sum(ordered,m=>m.type==="ahorro"?Number(m.amount):0);
+      const saldo = totalIngreso - totalGasto - totalAhorro;
+
+      const rows = ordered.map(m => {
+        const tipo = typeLabel(m.type);
+        const monto = Number(m.amount||0);
+        const color = m.type==="ingreso" ? "#047857" : (m.type==="ahorro" ? "#1d4ed8" : "#be123c");
+        return `
+          <tr>
+            <td>${new Date(m.date+"T00:00:00").toLocaleDateString("es-PE")}</td>
+            <td style="font-weight:700;color:${color};">${tipo}</td>
+            <td>${escapeHtml(m.category)}</td>
+            <td>${escapeHtml(m.note)}</td>
+            <td style="text-align:right;font-weight:700;">${monto.toFixed(2)}</td>
+          </tr>`;
+      }).join("");
+
+      const emptyRow = ordered.length ? "" : `<tr><td colspan="5" style="text-align:center;color:#64748b;">Sin movimientos registrados</td></tr>`;
+
+      const htmlExcel = `
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <style>
+            body{font-family:Arial,sans-serif;color:#111827;}
+            h1{font-size:22px;margin:0 0 6px;}
+            .subtitle{color:#64748b;margin:0 0 16px;font-size:13px;}
+            .summary{border-collapse:collapse;margin:0 0 18px;}
+            .summary td{border:1px solid #d0d5dd;padding:9px 12px;}
+            .summary .label{background:#f1f5f9;font-weight:700;color:#334155;}
+            table.data{border-collapse:collapse;width:100%;}
+            table.data th{
+              background:#111827;
+              color:white;
+              border:1px solid #111827;
+              padding:10px;
+              font-weight:700;
+              text-align:left;
+            }
+            table.data td{
+              border:1px solid #d0d5dd;
+              padding:9px 10px;
+              vertical-align:top;
+            }
+            table.data tr:nth-child(even) td{background:#f8fafc;}
+          </style>
+        </head>
+        <body>
+          <h1>Finanzas Personales · Movimientos</h1>
+          <p class="subtitle">Exportación generada desde el dashboard.</p>
+          <table class="summary">
+            <tr><td class="label">Ingresos</td><td>${totalIngreso.toFixed(2)}</td></tr>
+            <tr><td class="label">Gastos</td><td>${totalGasto.toFixed(2)}</td></tr>
+            <tr><td class="label">Ahorro separado</td><td>${totalAhorro.toFixed(2)}</td></tr>
+            <tr><td class="label">Saldo</td><td>${saldo.toFixed(2)}</td></tr>
+          </table>
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th>Monto</th>
+              </tr>
+            </thead>
+            <tbody>${rows || emptyRow}</tbody>
+          </table>
+        </body>
+        </html>`;
+
+      downloadFile(htmlExcel,"finanzas_personales_movimientos.xls","application/vnd.ms-excel;charset=utf-8");
+      toast("Excel generado","Se descargó con encabezados, bordes y formato.");
+    }
+
     function exportCSV(){
-      const rows=[["Fecha","Tipo","Categoría","Descripción","Monto"],...state.movements.map(m=>[m.date,m.type,m.category,m.note,m.amount])];
-      downloadFile(rowsToCsv(rows),"finanzas_personales_movimientos.csv","text/csv;charset=utf-8");
-      toast("CSV generado","Historial descargado.");
+      exportExcel();
     }
 
     function downloadBackup(){
